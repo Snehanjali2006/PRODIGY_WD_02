@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ultimate Stopwatch Pro</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(
+135deg,
+#0f172a,
+#1e1b4b,
+#312e81,
+#4c1d95
+);
+background-size:400% 400%;
+animation:bgAnimation 12s ease infinite;
+overflow:hidden;
+}
+
+@keyframes bgAnimation{
+
+0%{
+background-position:0% 50%;
+}
+
+50%{
+background-position:100% 50%;
+}
+
+100%{
+background-position:0% 50%;
+}
+
+}
+
+.particles{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-1;
+}
+
+.particle{
+position:absolute;
+width:5px;
+height:5px;
+background:white;
+border-radius:50%;
+opacity:.4;
+animation:float 12s linear infinite;
+}
+
+@keyframes float{
+
+from{
+transform:translateY(100vh);
+}
+
+to{
+transform:translateY(-100px);
+}
+
+}
+
+.container{
+
+width:95%;
+max-width:1100px;
+
+padding:30px;
+
+border-radius:25px;
+
+background:rgba(255,255,255,.08);
+
+backdrop-filter:blur(20px);
+
+border:1px solid rgba(255,255,255,.15);
+
+box-shadow:
+0 0 30px rgba(0,0,0,.3);
+
+color:white;
+
+text-align:center;
+
+}
+
+.title{
+
+font-size:42px;
+
+font-weight:700;
+
+margin-bottom:25px;
+
+letter-spacing:1px;
+
+}
+
+.stopwatch-section{
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+margin:25px 0;
+
+}
+
+.circle{
+
+width:340px;
+
+height:340px;
+
+border-radius:50%;
+
+background:conic-gradient(
+#38bdf8,
+#06b6d4,
+#8b5cf6,
+#38bdf8
+);
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+box-shadow:
+0 0 20px #38bdf8,
+0 0 40px #06b6d4,
+0 0 60px #8b5cf6;
+
+}
+
+.inner-circle{
+
+width:290px;
+
+height:290px;
+
+background:#0f172a;
+
+border-radius:50%;
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+align-items:center;
+
+}
+
+.time{
+
+font-size:48px;
+
+font-weight:bold;
+
+letter-spacing:2px;
+
+}
+
+.ms{
+
+font-size:24px;
+
+margin-top:10px;
+
+color:#38bdf8;
+
+font-weight:600;
+
+}
+
+.controls{
+
+display:flex;
+
+flex-wrap:wrap;
+
+justify-content:center;
+
+gap:12px;
+
+margin-top:20px;
+
+}
+
+.btn{
+
+padding:14px 24px;
+
+border:none;
+
+border-radius:50px;
+
+cursor:pointer;
+
+font-size:15px;
+
+font-weight:600;
+
+color:white;
+
+transition:.3s;
+
+}
+
+.btn:hover{
+
+transform:translateY(-4px);
+
+}
+
+.start{
+background:#22c55e;
+}
+
+.pause{
+background:#f59e0b;
+}
+
+.reset{
+background:#ef4444;
+}
+
+.lap{
+background:#3b82f6;
+}
+
+.export{
+background:#8b5cf6;
+}
+
+.theme{
+background:#14b8a6;
+}
+
+.fullscreen{
+background:#6366f1;
+}
+
+.voice{
+background:#ec4899;
+}
+  .stats{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(220px,1fr));
+
+gap:15px;
+
+margin-top:30px;
+
+}
+
+.card{
+
+background:rgba(255,255,255,.08);
+
+padding:20px;
+
+border-radius:15px;
+
+backdrop-filter:blur(10px);
+
+}
+
+.card h3{
+
+color:#38bdf8;
+
+margin-bottom:10px;
+
+}
+
+.card p{
+
+font-size:20px;
+
+font-weight:600;
+
+}
+
+.lap-container{
+
+margin-top:35px;
+
+text-align:left;
+
+}
+
+.lap-container h2{
+
+margin-bottom:15px;
+
+}
+
+.lap-table{
+
+width:100%;
+
+border-collapse:collapse;
+
+overflow:hidden;
+
+border-radius:12px;
+
+background:rgba(255,255,255,.05);
+
+}
+
+.lap-table th{
+
+padding:15px;
+
+background:rgba(255,255,255,.1);
+
+text-align:center;
+
+}
+
+.lap-table td{
+
+padding:14px;
+
+text-align:center;
+
+border-bottom:
+1px solid rgba(255,255,255,.08);
+
+}
+
+.fastest-row{
+
+background:
+rgba(34,197,94,.15);
+
+}
+
+.slowest-row{
+
+background:
+rgba(239,68,68,.15);
+
+}
+
+.analytics{
+
+margin-top:20px;
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(200px,1fr));
+
+gap:15px;
+
+}
+
+.footer{
+
+margin-top:30px;
+
+opacity:.7;
+
+font-size:14px;
+
+}
+
+.light-theme{
+
+background:linear-gradient(
+135deg,
+#ffffff,
+#dbeafe,
+#e0f2fe
+);
+
+}
+
+@media(max-width:768px){
+
+.circle{
+
+width:280px;
+
+height:280px;
+
+}
+
+.inner-circle{
+
+width:230px;
+
+height:230px;
+
+}
+
+.time{
+
+font-size:34px;
+
+}
+
+.ms{
+
+font-size:18px;
+
+}
+
+.title{
+
+font-size:30px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="particles" id="particles"></div>
+
+<div class="container">
+
+<h1 class="title">
+⏱ Ultimate Stopwatch Pro
+</h1>
+
+<div class="stopwatch-section">
+
+<div class="circle">
+
+<div class="inner-circle">
+
+<div class="time" id="display">
+00:00:00
+</div>
+
+<div class="ms" id="milliseconds">
+000
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="controls">
+
+<button class="btn start"
+onclick="startTimer()">
+Start
+</button>
+
+<button class="btn pause"
+onclick="pauseTimer()">
+Pause
+</button>
+
+<button class="btn reset"
+onclick="resetTimer()">
+Reset
+</button>
+
+<button class="btn lap"
+onclick="addLap()">
+Lap
+</button>
+
+<button class="btn export"
+onclick="exportCSV()">
+Export CSV
+</button>
+
+<button class="btn theme"
+onclick="toggleTheme()">
+🌙 Theme
+</button>
+
+<button class="btn fullscreen"
+onclick="toggleFullscreen()">
+⛶ Fullscreen
+</button>
+
+<button class="btn voice"
+onclick="startVoiceControl()">
+🎤 Voice
+</button>
+
+</div>
+
+<div class="stats">
+
+<div class="card">
+<h3>Fastest Lap</h3>
+<p id="fastest">--</p>
+</div>
+
+<div class="card">
+<h3>Slowest Lap</h3>
+<p id="slowest">--</p>
+</div>
+
+<div class="card">
+<h3>Total Laps</h3>
+<p id="totalLaps">0</p>
+</div>
+
+<div class="card">
+<h3>Average Lap</h3>
+<p id="averageLap">--</p>
+</div>
+
+</div>
+
+<div class="lap-container">
+
+<h2>Lap Analytics</h2>
+
+<table class="lap-table">
+
+<thead>
+
+<tr>
+
+<th>#</th>
+
+<th>Lap Time</th>
+
+<th>Recorded At</th>
+
+</tr>
+
+</thead>
+
+<tbody id="lapTableBody">
+
+</tbody>
+
+</table>
+
+</div>
+
+<div class="footer">
+
+Ultimate Stopwatch Pro
+HTML • CSS • JavaScript
+
+</div>
+  <script>
+
+let startTime = 0;
+let elapsedTime = 0;
+let timerInterval = null;
+
+let lapTimes = [];
+
+const display =
+document.getElementById("display");
+
+const milliseconds =
+document.getElementById("milliseconds");
+
+function startTimer(){
+
+if(timerInterval) return;
+
+startTime =
+Date.now() - elapsedTime;
+
+timerInterval = setInterval(()=>{
+
+elapsedTime =
+Date.now() - startTime;
+
+let hrs =
+Math.floor(elapsedTime / 3600000);
+
+let mins =
+Math.floor(
+(elapsedTime % 3600000) / 60000
+);
+
+let secs =
+Math.floor(
+(elapsedTime % 60000) / 1000
+);
+
+let ms =
+elapsedTime % 1000;
+
+display.textContent =
+`${String(hrs).padStart(2,'0')}:` +
+`${String(mins).padStart(2,'0')}:` +
+`${String(secs).padStart(2,'0')}`;
+
+milliseconds.textContent =
+String(ms).padStart(3,'0');
+
+saveData();
+
+},10);
+
+}
+
+function pauseTimer(){
+
+clearInterval(timerInterval);
+
+timerInterval = null;
+
+saveData();
+
+}
+
+function resetTimer(){
+
+clearInterval(timerInterval);
+
+timerInterval = null;
+
+elapsedTime = 0;
+
+lapTimes = [];
+
+display.textContent =
+"00:00:00";
+
+milliseconds.textContent =
+"000";
+
+document.getElementById(
+"lapTableBody"
+).innerHTML = "";
+
+document.getElementById(
+"fastest"
+).textContent = "--";
+
+document.getElementById(
+"slowest"
+).textContent = "--";
+
+document.getElementById(
+"averageLap"
+).textContent = "--";
+
+document.getElementById(
+"totalLaps"
+).textContent = "0";
+
+localStorage.clear();
+
+}
+
+function addLap(){
+
+if(elapsedTime <= 0) return;
+
+const lapTime =
+display.textContent +
+"." +
+milliseconds.textContent;
+
+const currentTime =
+new Date().toLocaleTimeString();
+
+lapTimes.push({
+
+time: lapTime,
+
+value: elapsedTime,
+
+recordedAt: currentTime
+
+});
+
+renderLapTable();
+
+updateStats();
+
+saveData();
+
+}
+
+function renderLapTable(){
+
+const tbody =
+document.getElementById(
+"lapTableBody"
+);
+
+tbody.innerHTML = "";
+
+if(lapTimes.length === 0)
+return;
+
+const fastest =
+Math.min(
+...lapTimes.map(
+lap => lap.value
+)
+);
+
+const slowest =
+Math.max(
+...lapTimes.map(
+lap => lap.value
+)
+);
+
+lapTimes.forEach(
+(lap,index)=>{
+
+const row =
+document.createElement("tr");
+
+if(lap.value === fastest){
+
+row.classList.add(
+"fastest-row"
+);
+
+}
+
+if(lap.value === slowest){
+
+row.classList.add(
+"slowest-row"
+);
+
+}
+
+row.innerHTML =
+
+`<td>${index+1}</td>
+<td>${lap.time}</td>
+<td>${lap.recordedAt}</td>`;
+
+tbody.appendChild(row);
+
+});
+
+}
+  function updateStats(){
+
+if(lapTimes.length===0) return;
+
+let fastestLap =
+lapTimes.reduce((a,b)=>
+a.value < b.value ? a : b
+);
+
+let slowestLap =
+lapTimes.reduce((a,b)=>
+a.value > b.value ? a : b
+);
+
+document.getElementById(
+"fastest"
+).textContent =
+fastestLap.time;
+
+document.getElementById(
+"slowest"
+).textContent =
+slowestLap.time;
+
+document.getElementById(
+"totalLaps"
+).textContent =
+lapTimes.length;
+
+const total =
+lapTimes.reduce(
+(sum,lap)=>
+sum + lap.value,
+0
+);
+
+const avg =
+Math.floor(
+total / lapTimes.length
+);
+
+let avgSec =
+Math.floor(avg/1000);
+
+document.getElementById(
+"averageLap"
+).textContent =
+avgSec + " sec";
+
+}
+
+function exportCSV(){
+
+let csv =
+"Lap Number,Lap Time,Recorded At\n";
+
+lapTimes.forEach(
+(lap,index)=>{
+
+csv +=
+`${index+1},
+${lap.time},
+${lap.recordedAt}\n`;
+
+});
+
+const blob =
+new Blob([csv],{
+type:"text/csv"
+});
+
+const url =
+URL.createObjectURL(blob);
+
+const a =
+document.createElement("a");
+
+a.href = url;
+
+a.download =
+"lap-report.csv";
+
+a.click();
+
+URL.revokeObjectURL(url);
+
+}
+
+function saveData(){
+
+localStorage.setItem(
+"stopwatchTime",
+elapsedTime
+);
+
+localStorage.setItem(
+"lapData",
+JSON.stringify(lapTimes)
+);
+
+}
+
+function loadData(){
+
+const savedTime =
+localStorage.getItem(
+"stopwatchTime"
+);
+
+const savedLaps =
+localStorage.getItem(
+"lapData"
+);
+
+if(savedTime){
+
+elapsedTime =
+parseInt(savedTime);
+
+let hrs =
+Math.floor(
+elapsedTime/3600000
+);
+
+let mins =
+Math.floor(
+(elapsedTime%3600000)
+/60000
+);
+
+let secs =
+Math.floor(
+(elapsedTime%60000)
+/1000
+);
+
+let ms =
+elapsedTime%1000;
+
+display.textContent =
+`${String(hrs)
+.padStart(2,'0')}:`+
+`${String(mins)
+.padStart(2,'0')}:`+
+`${String(secs)
+.padStart(2,'0')}`;
+
+milliseconds.textContent =
+String(ms)
+.padStart(3,'0');
+
+}
+
+if(savedLaps){
+
+lapTimes =
+JSON.parse(savedLaps);
+
+renderLapTable();
+
+updateStats();
+
+}
+
+}
+
+function toggleTheme(){
+
+document.body.classList
+.toggle("light-theme");
+
+localStorage.setItem(
+"theme",
+document.body.classList
+.contains("light-theme")
+? "light"
+: "dark"
+);
+
+}
+
+const savedTheme =
+localStorage.getItem(
+"theme"
+);
+
+if(savedTheme==="light"){
+
+document.body.classList
+.add("light-theme");
+
+}
+
+function toggleFullscreen(){
+
+if(!document.fullscreenElement){
+
+document.documentElement
+.requestFullscreen();
+
+}else{
+
+document.exitFullscreen();
+
+}
+
+}
+
+function startVoiceControl(){
+
+const SpeechRecognition =
+window.SpeechRecognition ||
+window.webkitSpeechRecognition;
+
+if(!SpeechRecognition){
+
+alert(
+"Voice recognition not supported"
+);
+
+return;
+
+}
+
+const recognition =
+new SpeechRecognition();
+
+recognition.start();
+
+recognition.onresult =
+function(event){
+
+const command =
+event.results[0][0]
+.transcript
+.toLowerCase();
+
+if(command.includes("start"))
+startTimer();
+
+if(command.includes("pause"))
+pauseTimer();
+
+if(command.includes("reset"))
+resetTimer();
+
+if(command.includes("lap"))
+addLap();
+
+};
+
+}
+
+document.addEventListener(
+"keydown",
+(e)=>{
+
+if(e.code==="Space"){
+
+e.preventDefault();
+
+if(timerInterval){
+
+pauseTimer();
+
+}else{
+
+startTimer();
+
+}
+
+}
+
+if(
+e.key==="r" ||
+e.key==="R"
+){
+
+resetTimer();
+
+}
+
+if(
+e.key==="l" ||
+e.key==="L"
+){
+
+addLap();
+
+}
+
+});
+
+const particleContainer =
+document.getElementById(
+"particles"
+);
+
+for(let i=0;i<50;i++){
+
+const particle =
+document.createElement("div");
+
+particle.classList.add(
+"particle"
+);
+
+particle.style.left =
+Math.random()*100+"%";
+
+particle.style.animationDuration =
+(5 + Math.random()*10)
++ "s";
+
+particle.style.opacity =
+Math.random();
+
+particleContainer
+.appendChild(particle);
+
+}
+
+loadData();
+
+</script>
+
+</body>
+</html>
